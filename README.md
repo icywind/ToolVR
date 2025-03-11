@@ -1,4 +1,4 @@
-# Wrench VR
+# Tool VR
 
 ## Abstract
 
@@ -8,7 +8,7 @@ This project provides an immersive experience of interacting with a wrench using
 
 **Working environment:**
 
-*   Unity 6 LTS (Unity 2022.3 may also work)
+*   Unity Unity 2022.3 or higher
 *   Meta Oculus Quest 2 or newer
 
 ### Project Import
@@ -21,9 +21,13 @@ Open the project, and Unity should load all the required packages automatically.
 After the project has loaded, do the following:
 
 1.  Accept all the XR setting updates (Project Settings -> XR Plug-in Management).
+<img src="Screenshots/ValidateXR.png" alt="Validate XR plugin settings" width="640px">
 2.  Fix URP rendering (Windows -> Rendering -> Render Pipeline Converter).
     1.  Select "Rendering Settings" and "Material Upgrade."
     2.  Click “Convert Assets,” then click “Initialize And Convert.”
+
+
+<img src="Screenshots/FixRendering.png" alt="Fix URP rendering settings" width="640px">
 
 ## Running the Project
 
@@ -38,7 +42,7 @@ After the project has loaded, do the following:
 
 ### Unity Editor
 
-The editor serves as a quick testing environment during project implementation.
+The editor serves as a quick testing environment during project implementation. Ignore any OVR related warning in the Editor.
 
 -   **Grabbing:** Use the mouse to grab the wrench and move it around.
 -   **Latching:** When the open-ended wrench head gets close enough to the bolt's head, it should latch onto the bolt.
@@ -171,7 +175,6 @@ The project progressed in about four days, with the following stages:
 A note on other approaches: The current solution may not be perfect. A few things were tried along the way but not used:
 
 *   **Joints:** It has real-life physics elements that could be leveraged. It could be used as a method to synchronize the wrench and bolt for tidal locking. However, within a time-boxed prototyping and test phase, this seemed to require a lot of tweaking and understanding. Since delivery is the first priority, I struke with existing knowledge. However, it may be worth investigating later to ensure it could be brought to good use in the future.
-*   **Simulator testing:** Could the project be tested in the Meta Simulator? The answer is no for Unity 6. The simulator never shows up when you play the project. The same setup works fine with Unity 2022. If not the simulator, implementing an Editor simulation is the next choice to make testing easier than putting the Quest headset on and off repeatedly.
 *   **Unlatching with natural movement:** Not impossible, but it could make wrench turning actions prone to errors and create a fluctuating user experience. So, using two states to manage the behavior is a better approach.
 
 In summary, the project is a good exercise in XR programming, and there is more than one way to do things. The current solution meets the given requirements within the time constraint, and any feedback is welcome.

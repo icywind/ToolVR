@@ -7,7 +7,7 @@ public class DroneCameraOrbit : MonoBehaviour
     public float orbitRadius = 10f;
     public float orbitSpeed = 30f;
 
-    private bool isOrbiting = false;
+    private bool isOrbiting = true;
     private float currentAngle = 0f;
 
     public float FieldOfView = 50f;
@@ -25,7 +25,7 @@ public class DroneCameraOrbit : MonoBehaviour
     void Update()
     {
         // Toggle orbiting when 'z' key is pressed
-        if (Keyboard.current.zKey.isPressed)
+        if (Keyboard.current.spaceKey.isPressed)
         {
             isOrbiting = !isOrbiting;
         }
