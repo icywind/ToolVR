@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3863570e7e6387a40ae4f323d83291e5, type: 3}
   m_Name: OculusRuntimeSettings
   m_EditorClassIdentifier: 
-  handSkeletonVersion: 1
+  handSkeletonVersion: 0
   colorSpace: 7
   requestsVisualFaceTracking: 1
   requestsAudioFaceTracking: 1
   enableFaceTrackingVisemesOutput: 0
-  telemetryProjectGuid: bd42bcfb-dba3-4a10-bdce-f15187a17936
+  telemetryProjectGuid: e3c64726-3349-47f9-b89b-5310dcab15c2
   bodyTrackingFidelity: 1
   bodyTrackingJointSet: 0

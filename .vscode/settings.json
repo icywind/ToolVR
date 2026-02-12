@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "AmatUnityProject.sln"
+    "dotnet.defaultSolution": "AmatUnityProject.slnx"
 }

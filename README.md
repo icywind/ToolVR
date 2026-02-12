@@ -1,8 +1,30 @@
 # Tool VR
 
-## Abstract
+## Project Summary
 
-This project provides an immersive experience of interacting with a wrench using Oculus Quest VR.
+This is a **Unity VR project** for Oculus Quest that provides an immersive wrench interaction experience.
+<img src="Screenshots/EditorScreenshot.png" alt="Project Screenshot" width="640px">
+### Core Functionality
+- **Grab** a wrench using hand tracking
+- **Latch** the wrench onto a bolt when positioned correctly
+- **Tighten/Loosen** the bolt by rotating the wrench clockwise/counter-clockwise
+- **Unlatch** by shaking the wrench
+
+### Technical Stack
+- **Unity 2022.3+** with Universal Render Pipeline (URP)
+- **Meta XR Interaction SDK** (v72.0.0) for hand tracking
+- **OpenXR Plugin** for VR support
+- **Target Device:** Meta Oculus Quest 2+
+
+### Architecture
+The project uses a clean input abstraction pattern:
+- `ISwingInput` interface abstracts input controls
+- `OculusInput` - VR hand tracking implementation
+- `MouseInput` - Editor testing implementation
+- `WrenchController` - Core wrench logic (latching, rotation detection)
+- `InputManager` - Dependency injection for input
+
+Built in ~4 days as an XR programming exercise, with dual input support allowing quick iteration in the Unity Editor before testing on actual VR hardware.
 
 ## Setup
 
@@ -126,6 +148,10 @@ There is a short asynchronous transition to move the wrench to the latched posit
 ### Unlatching
 
 Since the wrench is constrained to horizontal movement during the "Latched" state, we need a gesture to signal the intention to unlatch. The gesture is shaking the wrench left and right a few times. It is detected if more than three swings are recorded within a defined short time window. After unlatching from the bolt, the wrench can be freely moved around.
+
+## Architecture
+![Flowchart](diagram.svg)
+See [architecture.md](architecture.md) for a detailed explanation of the architecture.
 
 ## Class Overview
 
